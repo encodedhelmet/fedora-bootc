@@ -1,5 +1,10 @@
 FROM quay.io/fedora-ostree-desktops/cosmic-atomic:45
 
+COPY repos/brave-browser.repo /etc/yum.repos.d/brave-browser.repo
+
+RUN dnf install -y \
+    brave-browser
+
 RUN dnf remove -y \
     firefox \
     firefox-langpacks
