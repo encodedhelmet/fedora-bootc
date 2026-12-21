@@ -14,6 +14,10 @@ FROM quay.io/fedora-ostree-desktops/cosmic-atomic:45
 
 COPY repos/brave-browser.repo /etc/yum.repos.d/brave-browser.repo
 
+RUN dnf install -y \
+    https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
+    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
 RUN rm /opt && mkdir /opt
 
 RUN dnf install -y \
