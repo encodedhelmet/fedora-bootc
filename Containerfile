@@ -20,6 +20,11 @@ RUN dnf install -y \
 
 RUN rm /opt && mkdir /opt
 
+COPY --from=builder /var/cache/akmods/nvidia/*.rpm /tmp/
+RUN dnf install -y \
+    /tmp/*.rpms \
+    xorg-x11-drv-nvidia-cuda
+
 RUN dnf install -y \
     brave-browser
 
