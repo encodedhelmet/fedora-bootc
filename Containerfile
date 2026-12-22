@@ -44,6 +44,6 @@ RUN rm -rf \
         /tmp/nvidia \
         /var/cache/* \
         /var/lib/dnf/* \
-        /var/log/* \
+        /var/log/*
 
 RUN bootc container lint
