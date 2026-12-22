@@ -23,7 +23,8 @@ RUN rm /opt && mkdir /opt
 COPY --from=builder /var/cache/akmods/nvidia/*.rpm /tmp/
 RUN dnf install -y \
     /tmp/*.rpm \
-    xorg-x11-drv-nvidia-cuda
+    xorg-x11-drv-nvidia-cuda \
+    xorg-x11-drv-nvidia
 
 COPY files/00-nvidia.toml /usr/lib/bootc/kargs.d/00-nvidia.toml
 
