@@ -30,6 +30,16 @@ RUN dnf install -y \
         xorg-x11-drv-nvidia-cuda && \
     dnf clean all
 
+RUN dnf swap -y --allowerasing ffmpeg-free ffmpeg && \
+    dnf install -y \
+        --setopt="install_weak_deps=False" \
+        --exclude=PackageKit-gstreamer-plugin \
+        @multimedia && \
+    dnf install -y \
+        intel-media-driver \
+        libva-nvidia-driver && \
+    dnf clean all
+
 RUN dnf install -y \
         brave-browser && \
     dnf clean all
