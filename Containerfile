@@ -4,13 +4,11 @@ FROM quay.io/fedora/fedora-bootc:${FEDORA_VERSION} AS builder
 
 RUN dnf install -y \
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
-        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-
-RUN dnf install -y \
+        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
+    kernel_version="$(rpm -q kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" && \
+    dnf install -y \
         akmod-nvidia \
-        kernel \
-        kernel-devel && \
-    kernel_version="$(rpm -q kernel-devel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" && \
+        "kernel-devel-$kernel_version" && \
     akmods --force --kernels "$kernel_version"
 
 FROM quay.io/fedora-ostree-desktops/cosmic-atomic:${FEDORA_VERSION}
