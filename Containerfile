@@ -1,4 +1,6 @@
-FROM quay.io/fedora/fedora-bootc:45 AS builder
+ARG FEDORA_VERSION=45
+
+FROM quay.io/fedora/fedora-bootc:${FEDORA_VERSION} AS builder
 
 RUN dnf install -y \
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
@@ -11,7 +13,7 @@ RUN dnf install -y \
     kernel_version="$(rpm -q kernel-devel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" && \
     akmods --force --kernels "$kernel_version"
 
-FROM quay.io/fedora-ostree-desktops/cosmic-atomic:45
+FROM quay.io/fedora-ostree-desktops/cosmic-atomic:${FEDORA_VERSION}
 
 RUN rm /opt && mkdir /opt
 
