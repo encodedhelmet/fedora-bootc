@@ -25,6 +25,8 @@ RUN dnf install -y \
     /tmp/*.rpm \
     xorg-x11-drv-nvidia-cuda
 
+COPY files/00-nvidia.toml /usr/lib/bootc/kargs.d/00-nvidia.toml
+
 RUN dnf install -y \
     brave-browser
 
