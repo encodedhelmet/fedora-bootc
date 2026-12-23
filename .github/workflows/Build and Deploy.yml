@@ -33,7 +33,7 @@ jobs:
         env:
           CACHE_TO: ${{ github.event_name != 'pull_request' && '--cache-to=ghcr.io/encodedhelmet/fedora-bootc/cache' }}
         run: |
-          podman build \
+          sudo podman build \
             --network=host \
             --retry=3 \
             --retry-delay=10 \
