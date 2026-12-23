@@ -31,14 +31,14 @@ jobs:
 
       - name: Build image
         env:
-          CACHE_TO: ${{ github.event_name != 'pull_request' && '--cache-to=ghcr.io/encodedhelmet/fedora-bootc:cache' }}
+          CACHE_TO: ${{ github.event_name != 'pull_request' && '--cache-to=ghcr.io/encodedhelmet/fedora-bootc/cache' }}
         run: |
           podman build \
             --network=host \
             --retry=3 \
             --retry-delay=10 \
             --layers \
-            --cache-from=ghcr.io/encodedhelmet/fedora-bootc:cache \
+            --cache-from=ghcr.io/encodedhelmet/fedora-bootc/cache \
             $CACHE_TO \
             -f ./Containerfile \
             -t ghcr.io/encodedhelmet/fedora-bootc:latest \
