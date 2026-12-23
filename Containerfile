@@ -17,6 +17,7 @@ FROM quay.io/fedora-ostree-desktops/cosmic-atomic:${FEDORA_VERSION}
 
 COPY files/00-nvidia.toml /usr/lib/bootc/kargs.d/00-nvidia.toml
 COPY repos/brave-browser.repo /etc/yum.repos.d/brave-browser.repo
+COPY repos/claude-code.repo /etc/yum.repos.d/claude-code.repo
 
 RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
     --mount=type=cache,target=/var/cache/libdnf5 \
