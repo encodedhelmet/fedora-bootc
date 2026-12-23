@@ -9,14 +9,16 @@ RUN dnf install -y \
     dnf install -y \
         akmod-nvidia \
         "kernel-devel-$kernel_version" && \
-    akmods --force --kernels "$kernel_version"
+    akmods --force --kernels "$kernel_version" && \
+    mkdir /rpms && \
+    cp /var/cache/akmods/nvidia/*.rpm /rpms
 
 FROM quay.io/fedora-ostree-desktops/cosmic-atomic:${FEDORA_VERSION}
 
 COPY files/00-nvidia.toml /usr/lib/bootc/kargs.d/00-nvidia.toml
 COPY repos/brave-browser.repo /etc/yum.repos.d/brave-browser.repo
 
-RUN --mount=type=bind,from=builder,src=/var/cache/akmods/nvidia,target=/rpms,ro \
+RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
     --mount=type=cache,target=/var/cache/libdnf5 \
     --mount=type=tmpfs,target=/var/log \
     --mount=type=tmpfs,target=/tmp \
