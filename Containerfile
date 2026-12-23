@@ -40,7 +40,8 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         intel-media-driver \
         libva-nvidia-driver && \
     dnf install -y \
-        brave-browser && \
+        brave-browser \
+        claude-code && \
     dnf remove -y \
         firefox \
         firefox-langpacks && \
