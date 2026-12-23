@@ -16,7 +16,7 @@ FROM quay.io/fedora-ostree-desktops/cosmic-atomic:${FEDORA_VERSION}
 COPY files/00-nvidia.toml /usr/lib/bootc/kargs.d/00-nvidia.toml
 COPY repos/brave-browser.repo /etc/yum.repos.d/brave-browser.repo
 
-RUN --mount=type=bind,from=builder,src=/var/cache/akmods/nvidia,target=/tmp/nvidia \
+RUN --mount=type=bind,from=builder,src=/var/cache/akmods/nvidia,target=/rpms,ro \
     --mount=type=cache,target=/var/cache/libdnf5 \
     --mount=type=tmpfs,target=/var/log \
     --mount=type=tmpfs,target=/tmp \
@@ -25,7 +25,7 @@ RUN --mount=type=bind,from=builder,src=/var/cache/akmods/nvidia,target=/tmp/nvid
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
         https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
     dnf install -y \
-        /tmp/nvidia/*.rpm \
+        /rpms/*.rpm \
         xorg-x11-drv-nvidia \
         xorg-x11-drv-nvidia-cuda && \
     dnf swap -y --allowerasing ffmpeg-free ffmpeg && \
