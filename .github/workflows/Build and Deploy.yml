@@ -24,14 +24,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@main
 
-      - name: Build image
-        run: |
-            podman build --network=host --retry=3 --retry-delay=10 -f ./Containerfile -t ghcr.io/encodedhelmet/fedora-bootc:latest -t ghcr.io/encodedhelmet/fedora-bootc:$(git rev-parse --short HEAD)
-
       - name: Login to GHCR
         if: github.event_name != 'pull_request'
         run: |
-            echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Build image
+        env:
+          CACHE_TO: ${{ github.event_name != 'pull_request' && '--cache-to=ghcr.io/encodedhelmet/fedora-bootc:cache' }}
+        run: |
+          podman build \
+            --network=host \
+            --retry=3 \
+            --retry-delay=10 \
+            --layers \
+            --cache-from=ghcr.io/encodedhelmet/fedora-bootc:cache \
+            $CACHE_TO \
+            -f ./Containerfile \
+            -t ghcr.io/encodedhelmet/fedora-bootc:latest \
+            -t ghcr.io/encodedhelmet/fedora-bootc:$(git rev-parse --short HEAD)
 
       - name: Push image
         if: github.event_name != 'pull_request'
