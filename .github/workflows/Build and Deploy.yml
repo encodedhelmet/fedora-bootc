@@ -31,7 +31,7 @@ jobs:
 
       - name: Build image
         run: |
-          sudo podman build \
+          podman build \
             -f ./Containerfile \
             -t ghcr.io/encodedhelmet/fedora-bootc:latest \
             -t ghcr.io/encodedhelmet/fedora-bootc:$(git rev-parse --short HEAD)
