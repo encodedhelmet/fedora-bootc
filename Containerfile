@@ -20,7 +20,6 @@ COPY repos/brave-browser.repo /etc/yum.repos.d/brave-browser.repo
 COPY repos/claude-code.repo /etc/yum.repos.d/claude-code.repo
 
 RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
-    --mount=type=cache,target=/var/cache/libdnf5 \
     --mount=type=tmpfs,target=/var/log \
     --mount=type=tmpfs,target=/tmp \
     rm -rf /opt && mkdir /opt && \
