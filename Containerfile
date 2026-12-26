@@ -60,4 +60,13 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         firefox-langpacks && \
     dnf clean all
 
+RUN rm -rf \
+        /boot/* \
+        /boot/.[!.]* \
+        /run/dnf \
+        /tmp/* \
+        /var/cache/* \
+        /var/lib/dnf \
+        /var/lib/rpm-state
+
 RUN bootc container lint
