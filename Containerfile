@@ -7,7 +7,7 @@ RUN dnf install -y \
 #        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
         https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm \
         dnf5-plugins && \
-    dnf copr enable bieszczaders/kernel-cachyos && \
+    dnf copr enable -y bieszczaders/kernel-cachyos && \
 #    kernel_version="$(rpm -q kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" && \
     dnf install -y \
         akmod-nvidia \
@@ -32,7 +32,7 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
     dnf install -y \
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
         https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
-    dnf copr enable bieszczaders/kernel-cachyos && \
+    dnf copr enable -y bieszczaders/kernel-cachyos && \
     dnf install -y \
         kernel-cachyos && \
     dnf remove -y \
