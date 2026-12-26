@@ -27,7 +27,6 @@ COPY repos/claude-code.repo /etc/yum.repos.d/claude-code.repo
 
 RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
     --mount=type=tmpfs,target=/var/log \
-    --mount=type=tmpfs,target=/tmp \
     rm -rf /opt && mkdir /opt && \
     dnf install -y \
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
