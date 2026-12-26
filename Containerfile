@@ -33,7 +33,7 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
     dnf copr enable -y bieszczaders/kernel-cachyos && \
     dnf copr enable -y bieszczaders/kernel-cachyos-addons && \
-    dnf swap -y zram-generator-defaults cachyos-settings && \
+    dnf swap -y --allowerasing zram-generator-defaults cachyos-settings && \
     dnf install -y \
         kernel-cachyos && \
     dnf remove -y \
