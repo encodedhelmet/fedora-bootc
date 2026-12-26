@@ -4,11 +4,17 @@ FROM quay.io/fedora/fedora-bootc:${FEDORA_VERSION} AS builder
 
 RUN dnf install -y \
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
-        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
-    kernel_version="$(rpm -q kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" && \
+#        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
+        https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm \
+        dnf5-plugins && \
+    dnf copr enable bieszczaders/kernel-cachyos && \
+#    kernel_version="$(rpm -q kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" && \
     dnf install -y \
         akmod-nvidia \
-        "kernel-devel-$kernel_version" && \
+        kernel-cachyos \
+        kernel-cachyos-devel-matched && \
+#        "kernel-devel-$kernel_version" && \
+    kernel_version="$(rpm -q kernel-cachyos --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')" && \
     akmods --force --kernels "$kernel_version" && \
     mkdir /rpms && \
     cp /var/cache/akmods/nvidia/*.rpm /rpms
@@ -26,6 +32,15 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
     dnf install -y \
         https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
         https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm && \
+    dnf copr enable bieszczaders/kernel-cachyos && \
+    dnf install -y \
+        kernel-cachyos && \
+    dnf remove -y \
+        kernel \
+        kernel-core \
+        kernel-modules \
+        kernel-modules-core \
+        kernel-modules-extra && \
     dnf install -y \
         /rpms/*.rpm \
         xorg-x11-drv-nvidia \
