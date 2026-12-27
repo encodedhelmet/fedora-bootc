@@ -65,7 +65,9 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         ripgrep \
         tmux \
         zoxide \
-        zsh && \
+    	zsh  \
+    	zsh-autosuggestions \
+        zsh-syntax-highlighting && \
     dnf install -y \
         brave-browser \
         claude-code && \
