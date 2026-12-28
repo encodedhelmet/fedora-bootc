@@ -61,8 +61,8 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
     dnf install -y \
         fzf \
         gh \
-        neovim \
-        ripgrep \
+        lazygit \
+        vim \
         tmux \
         zoxide \
     	zsh  \
