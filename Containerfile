@@ -70,6 +70,8 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
     	zsh-autosuggestions \
         zsh-syntax-highlighting && \
     dnf install -y \
+        @virtualization && \
+    dnf install -y \
         brave-browser \
         claude-code && \
     dnf remove -y \
