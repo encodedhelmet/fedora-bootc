@@ -62,8 +62,9 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         fzf \
         gh \
         lazygit \
-        vim \
+        ncdu \
         tmux \
+        vim \
         zoxide \
     	zsh  \
     	zsh-autosuggestions \
