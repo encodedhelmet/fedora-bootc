@@ -66,7 +66,7 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         tmux \
         vim \
         zoxide \
-    	zsh  \
+    	zsh \
     	zsh-autosuggestions \
         zsh-syntax-highlighting && \
     dnf install -y \
