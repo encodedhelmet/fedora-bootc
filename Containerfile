@@ -1,4 +1,4 @@
-ARG FEDORA_VERSION=45
+ARG FEDORA_VERSION=rawhide
 
 FROM quay.io/fedora/fedora-bootc:${FEDORA_VERSION} AS builder
 
