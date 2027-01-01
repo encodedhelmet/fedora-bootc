@@ -64,10 +64,12 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         fzf \
         gh \
         lazygit \
+        mpv \
         ncdu \
         stow \
         tmux \
         vim \
+        yt-dlp \
         zoxide \
         zsh \
         zsh-autosuggestions \
