@@ -59,6 +59,8 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         intel-media-driver \
         libva-nvidia-driver && \
     dnf install -y \
+        brave-browser \
+        claude-code \
         fzf \
         gh \
         lazygit \
@@ -70,9 +72,6 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         zsh \
         zsh-autosuggestions \
         zsh-syntax-highlighting && \
-    dnf install -y \
-        brave-browser \
-        claude-code && \
     dnf remove -y \
         firefox \
         firefox-langpacks && \
