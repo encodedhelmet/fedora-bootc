@@ -63,11 +63,12 @@ RUN --mount=type=bind,from=builder,src=/rpms,target=/rpms,ro \
         gh \
         lazygit \
         ncdu \
+        stow \
         tmux \
         vim \
         zoxide \
-    	zsh \
-    	zsh-autosuggestions \
+        zsh \
+        zsh-autosuggestions \
         zsh-syntax-highlighting && \
     dnf install -y \
         brave-browser \
